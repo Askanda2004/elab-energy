@@ -18,12 +18,19 @@ function draw2(){const sv=$('#sv2');if(!sv)return;const g=272,A=L2.part==='A',V=
  o+=topL(`Ek = ${n(E,0)} J`,'#d9541c')+topR(`v = ${L2.v} m/s`,OL);sv.innerHTML=o;}
 const NEED2={A:[5,10,15,20],B:['car','pick','big']};
 function ctl2(){const A=L2.part==='A';
- return `<div class="ctlbar"><div class="bsec"><div class="bl">${A?'อัตราเร็ว (v)':'ยานพาหนะ (มวล m)'} <em>ตัวแปรต้น</em></div><div class="chips">${A?[5,10,15,20].map(v=>`<button class="chip ${L2.v===v?'on':''}" data-v="${v}">${v} m/s</button>`).join(''):Object.entries(VEH2).map(([k,v])=>`<button class="chip ${L2.veh===k?'on':''}" data-veh="${k}">${v.n} ${n(v.m,0)} kg</button>`).join('')}</div><div class="fixed">${A?`${L2.v} m/s = ${n(L2.v*3.6,0)} km/h · ตัวแปรควบคุม: รถเก๋ง 1,000 kg`:'ตัวแปรควบคุม: อัตราเร็ว 10 m/s (36 km/h) · กำแพงแบบเดียวกัน'}</div></div>
+ return `<div class="ctlbar energy-controls"><div class="bsec"><div class="bl">${A?'อัตราเร็ว (v)':'ยานพาหนะ (มวล m)'} <em>ตัวแปรต้น</em></div><div class="chips${A?'':' vehicle-chips'}">${A?[5,10,15,20].map(v=>`<button class="chip ${L2.v===v?'on':''}" data-v="${v}">${v} m/s</button>`).join(''):Object.entries(VEH2).map(([k,v])=>`<button class="chip ${L2.veh===k?'on':''}" data-veh="${k}">${v.n} ${n(v.m,0)} kg</button>`).join('')}</div><div class="fixed">${A?`${L2.v} m/s = ${n(L2.v*3.6,0)} km/h · ตัวแปรควบคุม: รถเก๋ง 1,000 kg`:'ตัวแปรควบคุม: อัตราเร็ว 10 m/s (36 km/h) · กำแพงแบบเดียวกัน'}</div></div>
  <div class="bsec act"><button class="btn big" id="sRun">ออกรถ</button><button class="btn alt" id="sRec">บันทึกผล</button></div>
- <div class="bsec out"><div class="rd"><span>พลังงานจลน์ Ek</span><b id="sE"></b></div><div class="rd"><span>ผลการชน</span><b id="sR" class="sm"></b></div></div></div>
- <div class="under"><p class="calc" id="sC"></p><div class="prog" id="sProg"></div></div><p class="msg" id="sMsg"></p>`;}
-function upd2(){if(!$('#sE'))return;const E=E2(),A=L2.part==='A';$('#sE').textContent=n(E,0)+' J';$('#sR').textContent=L2.hit?(A?TTA2[TA2(E)]:TTB2[TB2(E)]):'–';
- $('#sC').textContent=`Ek = ½ × m × v² = ½ × ${n(m2(),0)} × ${L2.v}² = ${n(E,0)} J`;
+ <div class="bsec out energy-out">
+  <div class="rd energy-readout">
+   <span>พลังงานจลน์ (Ek)</span>
+   <div class="energy-formula"><div>= ½ × m × v²</div><div id="sC"></div></div>
+   <b id="sE"></b>
+  </div>
+  <div class="rd"><span>ผลการชน</span><b id="sR" class="sm"></b></div>
+ </div></div>
+ <div class="under"><div class="prog" id="sProg"></div></div><p class="msg" id="sMsg"></p>`;}
+function upd2(){if(!$('#sE'))return;const E=E2(),A=L2.part==='A';$('#sE').textContent=`= ${n(E,0)} J`;$('#sR').textContent=L2.hit?(A?TTA2[TA2(E)]:TTB2[TB2(E)]):'–';
+ $('#sC').textContent=`= ½ × ${n(m2(),0)} × ${L2.v}²`;
  const R=S.exp2.rows[L2.part]||[];$('#sProg').innerHTML='<span class="pl">บันทึกแล้ว</span>'+NEED2[L2.part].map(v=>{const ok=R.some(r=>A?r.v===v:r.veh===v);return `<span class="${ok?'ok':''}">${A?v+' m/s':VEH2[v].n}${ok?' ✓':''}</span>`;}).join('');draw2();}
 function bind2(part){const box=$('#simctl');const reset=()=>{L2.p=0;L2.hit=false;L2.fx=0;};
  if(L2.part!==part){L2.part=part;if(part==='A'){L2.veh='car';L2.v=5;}else{L2.v=10;L2.veh='car';}}reset();const re=()=>{box.innerHTML=ctl2();upd2();};re();

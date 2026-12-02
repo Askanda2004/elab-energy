@@ -80,12 +80,27 @@ function showAuthorPhoto(){
 
 function pct(k){return Math.round(new Set(S[k].seen.filter(x=>x<=NP)).size/NP*100);}
 function viewHome(){setAc('c1');
- return `<div class="home"><section class="hero2"><div class="wrap"><div class="orgs"><img src="${LOGO_S}" alt="ตราโรงเรียนสวนพระยาวิทยา"><img src="${LOGO_P}" alt="ตราสำนักงานเขตพื้นที่การศึกษามัธยมศึกษานราธิวาส"><div class="ot"><b>โรงเรียนสวนพระยาวิทยา</b>สำนักงานเขตพื้นที่การศึกษามัธยมศึกษานราธิวาส</div></div>
- <span class="kicker">ห้องเรียนวิทยาศาสตร์พลังสิบ · วิทยาศาสตร์ ม.2</span><h1 class="one">E-lab <span>พลังงาน</span>และกฎการอนุรักษ์พลังงาน</h1><div class="h2grid"><div class="hleft">
- <div class="byline"><span class="av" id="author-avatar" hidden></span><div><small>จัดทำโดย</small><b>นางสาวโซฟีลาน มะดาแฮ</b><small>ครูชำนาญการ · โรงเรียนสวนพระยาวิทยา · สพม.นราธิวาส</small></div></div>
- <div class="cta"><a class="btn big" href="#experiments">เริ่มการทดลอง ›</a></div></div>
- <div class="heroart">${heroArt()}</div></div></div></section>
- <div class="wrap"><footer class="f2"><img src="${LOGO_S}" alt=""><img src="${LOGO_P}" alt=""><span>E-lab พลังงานและกฎการอนุรักษ์พลังงาน · จัดทำโดยนางสาวโซฟีลาน มะดาแฮ โรงเรียนสวนพระยาวิทยา สพม.นราธิวาส</span></footer></div></div>`;}
+ return `<div class="home"><div class="wrap">
+  <div class="orgs">
+   <img src="${LOGO_S}" alt="ตราโรงเรียนสวนพระยาวิทยา">
+   <img src="${LOGO_P}" alt="ตราสำนักงานเขตพื้นที่การศึกษามัธยมศึกษานราธิวาส">
+   <div class="ot"><b>โรงเรียนสวนพระยาวิทยา</b>สำนักงานเขตพื้นที่การศึกษามัธยมศึกษานราธิวาส</div>
+  </div>
+  <section class="hero2" aria-labelledby="home-title">
+   <div class="home-intro">
+    <span class="kicker">ห้องเรียนวิทยาศาสตร์พลังสิบ · วิทยาศาสตร์ ม.2</span>
+    <h1 id="home-title"><span>E-lab</span> พลังงานและกฎการอนุรักษ์พลังงาน</h1>
+    <div class="cta"><a class="btn start-lab" href="#experiments">เริ่มการทดลอง <span class="start-lab-arrow" aria-hidden="true">→</span></a></div>
+   </div>
+   <div class="heroart">${heroArt()}</div>
+  </section>
+  <section class="byline" aria-labelledby="author-label">
+   <span class="av" id="author-avatar" hidden></span>
+   <div><small id="author-label">จัดทำโดย</small><b>นางสาวโซฟีลาน มะดาแฮ</b><small>ครูชำนาญการ · โรงเรียนสวนพระยาวิทยา · สพม.นราธิวาส</small></div>
+  </section>
+  <footer class="f2"><img src="${LOGO_S}" alt=""><img src="${LOGO_P}" alt=""><span>ห้องปฏิบัติการเสมือนจริง (E-lab)  · จัดทำโดยนางสาวโซฟีลาน มะดาแฮ โรงเรียนสวนพระยาวิทยา สพม.นราธิวาส</span></footer>
+ </div></div>`;
+}
 
 function viewExperiments(){setAc('c1');
  const cards=Object.values(EXPS).map(X=>{

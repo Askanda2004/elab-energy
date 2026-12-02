@@ -36,12 +36,19 @@ function draw1(){const sv=$('#sv1');if(!sv)return;const g=304,ty=g-34,pxm=44,cx=
  o+=topL(`Ep = ${n(E)} J`,'#2b5be0');sv.innerHTML=o;}
 const NEED1={A:[1,2,3,4],B:[1,2,3,4]};
 function ctl1(){const A=L1.part==='A';
- return `<div class="ctlbar"><div class="bsec"><div class="bl">${A?'ความสูงที่ปล่อย (h)':'มวลของลูกมะพร้าว (m)'} <em>ตัวแปรต้น</em></div><div class="chips">${A?[1,2,3,4].map(h=>`<button class="chip ${L1.h===h?'on':''}" data-h="${h}">${h} m</button>`).join(''):[1,2,3,4].map(m=>`<button class="chip ${L1.m===m?'on':''}" data-m="${m}">${m} kg</button>`).join('')}</div><div class="fixed">ตัวแปรควบคุม: ${A?'มวล 2 kg':'ความสูง 2 m'} · กระเบื้องชนิดเดียวกัน</div></div>
+ return `<div class="ctlbar energy-controls"><div class="bsec"><div class="bl">${A?'ความสูงที่ปล่อย (h)':'มวลของลูกมะพร้าว (m)'} <em>ตัวแปรต้น</em></div><div class="chips">${A?[1,2,3,4].map(h=>`<button class="chip ${L1.h===h?'on':''}" data-h="${h}">${h} m</button>`).join(''):[1,2,3,4].map(m=>`<button class="chip ${L1.m===m?'on':''}" data-m="${m}">${m} kg</button>`).join('')}</div><div class="fixed">ตัวแปรควบคุม: ${A?'มวล 2 kg':'ความสูง 2 m'} · กระเบื้องชนิดเดียวกัน</div></div>
  <div class="bsec act"><button class="btn big" id="sRun">ปล่อยลูกมะพร้าว</button><button class="btn alt" id="sRec">บันทึกผล</button></div>
- <div class="bsec out"><div class="rd"><span>พลังงานศักย์ Ep</span><b id="sE"></b></div><div class="rd"><span>ผลต่อกระเบื้อง</span><b id="sR" class="sm"></b></div></div></div>
- <div class="under"><p class="calc" id="sC"></p><div class="prog" id="sProg"></div></div><p class="msg" id="sMsg"></p>`;}
-function upd1(){if(!$('#sE'))return;const E=E1();$('#sE').textContent=n(E)+' J';$('#sR').textContent=L1.landed?TT1[TS1(E)]:'–';
- $('#sC').textContent=`Ep = m × g × h = ${L1.m} × 10 × ${L1.h} = ${n(E)} J`;
+ <div class="bsec out energy-out">
+  <div class="rd energy-readout">
+   <span>พลังงานศักย์โน้มถ่วง (Ep)</span>
+   <div class="energy-formula"><div>= m × g × h</div><div id="sC"></div></div>
+   <b id="sE"></b>
+  </div>
+  <div class="rd"><span>ผลต่อกระเบื้อง</span><b id="sR" class="sm"></b></div>
+ </div></div>
+ <div class="under"><div class="prog" id="sProg"></div></div><p class="msg" id="sMsg"></p>`;}
+function upd1(){if(!$('#sE'))return;const E=E1();$('#sE').textContent=`= ${n(E)} J`;$('#sR').textContent=L1.landed?TT1[TS1(E)]:'–';
+ $('#sC').textContent=`= ${L1.m} × ${G} × ${L1.h}`;
  const R=S.exp1.rows[L1.part]||[],key=L1.part==='A'?'h':'m';$('#sProg').innerHTML='<span class="pl">บันทึกแล้ว</span>'+NEED1[L1.part].map(v=>{const ok=R.some(r=>r[key]===v);return `<span class="${ok?'ok':''}">${v}${key==='h'?' m':' kg'}${ok?' ✓':''}</span>`;}).join('');draw1();}
 function bind1(part){const box=$('#simctl');const reset=()=>{L1.p=0;L1.landed=false;L1.fx=0;};
  if(L1.part!==part){L1.part=part;if(part==='A'){L1.m=2;L1.h=1;}else{L1.h=2;L1.m=1;}}reset();const re=()=>{box.innerHTML=ctl1();upd1();};re();
