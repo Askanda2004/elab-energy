@@ -19,14 +19,17 @@ const EXTRA={
 const EQ={exp1:{q:'ทำไมลูกมะพร้าวลูกใหญ่บนยอดต้นจึงอันตรายที่สุด?',a:'เพราะลูกใหญ่มีมวลมาก และอยู่สูง จึงมีพลังงานศักย์โน้มถ่วงมากที่สุด (Ep = mgh) เมื่อหล่นลงมาจึงทำให้เกิดความเสียหายมากที่สุด',eu:'วัตถุที่อยู่สูงสะสมพลังงานศักย์โน้มถ่วง ยิ่งมวลมากและยิ่งอยู่สูง พลังงานยิ่งมาก (Ep = mgh)'},
  exp2:{q:'ทำไมต้องขับรถช้าในเขตโรงเรียน?',a:'เพราะพลังงานจลน์ขึ้นกับอัตราเร็วยกกำลังสอง (Ek = ½mv²) ขับช้าลงครึ่งหนึ่ง Ek เหลือเพียง 1 ใน 4 ถ้าเกิดการชนจะเสียหายน้อยกว่ามาก',eu:'วัตถุที่เคลื่อนที่มีพลังงานจลน์ ขึ้นกับมวลและอัตราเร็ว อัตราเร็วมีผลมากกว่าเพราะยกกำลังสอง (Ek = ½mv²)'},
  exp3:{q:'เมื่อลูกบอลหยุดนิ่งที่จุดสูงสุด พลังงานหายไปไหน?',a:'พลังงานไม่ได้หายไป พลังงานจลน์เปลี่ยนเป็นพลังงานศักย์ทั้งหมด พลังงานกล E = Ep + Ek จึงคงที่ตลอดการเคลื่อนที่',eu:'พลังงานไม่สูญหายและสร้างขึ้นใหม่ไม่ได้ แต่เปลี่ยนรูปได้ ผลรวมของพลังงานศักย์และพลังงานจลน์คงที่ (E = Ep + Ek)'}};
-function heroArt(){const g=306;let o=bg('hx',640,390,g,{sun:[350,56]})+`<rect y="${g+14}" width="640" height="6" fill="#b8bcc4"/><rect y="${g+20}" width="640" height="50" fill="url(#gRoad)"/><path d="M0 ${g+45}H640" stroke="#fff" stroke-width="3" stroke-dasharray="24 18"/>`;
- o+=palm(96,g,84)+cocoR(108,96,14)+cocoR(84,102,12)+`<line x1="150" y1="150" x2="150" y2="250" stroke="${OL}" stroke-width="2" stroke-dasharray="5 6"/>`+cocoR(150,136,15)+tileR(108,192,g-34,1,150);
- o+=`<g transform="translate(250 ${g+62}) scale(.82)">${sedanR(0,0)}</g><path d="M240 ${g+30}h-44M236 ${g+44}h-56M242 ${g+16}h-34" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".8"/>`;
- o+=`<path d="M440 ${g}Q520 -10 600 ${g}" fill="none" stroke="${OL}" stroke-width="2.5" stroke-dasharray="6 7"/>`+soccer(520,92,16)+shadow(520,g+2,14,3,.2);
- const bar=(x,h,c,l)=>`<rect x="${x}" y="150" width="22" height="90" rx="5" fill="#fff" stroke="${OL}" stroke-width="2"/><rect x="${x+3}" y="${237-h}" width="16" height="${h}" rx="3" fill="${c}"/><text x="${x+11}" y="258" text-anchor="middle" class="lt" style="font-size:13px">${l}</text>`;
- o+=`<rect x="476" y="138" width="98" height="130" rx="12" fill="#ffffffdd" stroke="${OL}" stroke-width="2"/>`+bar(484,70,'#2b9348','Ep')+bar(514,14,'#d9a400','Ek')+bar(544,84,'#d63c3c','E');
+function heroArt(){const g=306,ballY=g-16;let o=bg('hx',640,390,g,{sun:[350,56]})+`<rect y="${g+14}" width="640" height="6" fill="#b8bcc4"/><rect y="${g+20}" width="640" height="50" fill="url(#gRoad)"/><path d="M0 ${g+45}H640" stroke="#fff" stroke-width="3" stroke-dasharray="24 18"/>`;
+ o+=palm(96,g,84)+cocoR(108,96,14)+cocoR(84,102,12)+`<line x1="150" y1="150" x2="150" y2="250" stroke="${OL}" stroke-width="2" stroke-dasharray="5 6"/>`+tileR(108,192,g-34,1,150);
+ o+=`<g class="hero-coconut">${cocoR(150,136,15)}</g>`;
+ o+=`<g class="hero-car"><path d="M240 ${g+30}h-44M236 ${g+44}h-56M242 ${g+16}h-34" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".8"/><g transform="translate(250 ${g+62}) scale(.82)">${sedanR(0,0)}</g></g>`;
+ o+=`<path d="M440 ${ballY}Q520 -26 600 ${ballY}" fill="none" stroke="${OL}" stroke-width="2.5" stroke-dasharray="6 7"/>
+ <g class="hero-ball-travel">${shadow(440,g+2,14,3,.2)}</g>
+ <g class="hero-ball-travel"><g class="hero-ball-height">${soccer(440,ballY,16)}</g></g>`;
+ const bar=(x,color,label,cls='')=>`<rect x="${x}" y="150" width="22" height="90" rx="5" fill="#fff" stroke="${OL}" stroke-width="2"/><rect class="${cls}" x="${x+3}" y="153" width="16" height="84" rx="3" fill="${color}"/><text x="${x+11}" y="258" text-anchor="middle" class="lt" style="font-size:13px">${label}</text>`;
+ o+=`<rect x="336" y="138" width="98" height="130" rx="12" fill="#ffffffdd" stroke="${OL}" stroke-width="2"/>`+bar(344,'#2b9348','Ep','hero-energy hero-ep')+bar(374,'#d9a400','Ek','hero-energy hero-ek')+bar(404,'#d63c3c','E');
  o+=`<text x="20" y="40" class="lb" fill="#2b5be0">Ep = mgh</text><text x="250" y="${g-6}" class="lb" fill="#d9541c">Ek = ½mv²</text><text x="452" y="40" class="lb" fill="#178a5e">E = Ep + Ek</text>`;
- return `<svg class="scene" viewBox="0 0 640 390" role="img" aria-label="ภาพรวม 3 การทดลอง ลูกมะพร้าวตก รถวิ่งบนถนน และลูกบอลเคลื่อนที่พร้อมแถบพลังงาน">${o}</svg>`;}
+ return `<svg id="hero-energy-scene" class="scene" viewBox="0 0 640 390" role="img" aria-label="ภาพรวม 3 การทดลอง ลูกมะพร้าวตก รถวิ่งบนถนน และลูกบอลเคลื่อนที่พร้อมแถบพลังงาน">${o}</svg>`;}
 const WHY=[['ทำนายก่อนทดลอง','เลือกคำตอบและเหตุผลก่อน ความคิดเดิมจึงถูกนำมาตรวจสอบ','<svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="#e8eefd"/><path d="M21 22a7 7 0 1 1 10 6c-2 1-3 2-3 5" fill="none" stroke="#2b5be0" stroke-width="4" stroke-linecap="round"/><circle cx="28" cy="40" r="2.6" fill="#2b5be0"/></svg>'],
  ['ลงมือทดลองด้วยตนเอง','ปรับค่าเอง เห็นผลทันที ทำซ้ำได้ไม่จำกัดแม้ไม่มีอุปกรณ์','<svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="#fdeee6"/><path d="M24 14h8M25 14v10l-9 16a3 3 0 0 0 3 4h18a3 3 0 0 0 3-4l-9-16V14" fill="none" stroke="#d9541c" stroke-width="3.5" stroke-linejoin="round"/><path d="M19 36h18" stroke="#d9541c" stroke-width="3.5"/></svg>'],
  ['เชื่อมโยงชีวิตจริง','ลูกมะพร้าว ถนนหน้าโรงเรียน ลูกตะกร้อ เรื่องที่พบทุกวันในชุมชน','<svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="#e3f5ee"/><path d="M14 40V26l14-10 14 10v14z" fill="none" stroke="#178a5e" stroke-width="3.5" stroke-linejoin="round"/><rect x="24" y="30" width="8" height="10" fill="#178a5e"/></svg>'],
@@ -79,28 +82,16 @@ function showAuthorPhoto(){
 }
 
 function pct(k){return Math.round(new Set(S[k].seen.filter(x=>x<=NP)).size/NP*100);}
+let heroMotion=RM?'idle':'playing';
+const heroMotionLabel=()=>heroMotion==='playing'?'หยุด':'เล่น';
 function viewHome(){setAc('c1');
- return `<div class="home"><div class="wrap">
-  <div class="orgs">
-   <img src="${LOGO_S}" alt="ตราโรงเรียนสวนพระยาวิทยา">
-   <img src="${LOGO_P}" alt="ตราสำนักงานเขตพื้นที่การศึกษามัธยมศึกษานราธิวาส">
-   <div class="ot"><b>โรงเรียนสวนพระยาวิทยา</b>สำนักงานเขตพื้นที่การศึกษามัธยมศึกษานราธิวาส</div>
-  </div>
-  <section class="hero2" aria-labelledby="home-title">
-   <div class="home-intro">
-    <span class="kicker">ห้องเรียนวิทยาศาสตร์พลังสิบ · วิทยาศาสตร์ ม.2</span>
-    <h1 id="home-title"><span>E-lab</span> พลังงานและกฎการอนุรักษ์พลังงาน</h1>
-    <div class="cta"><a class="btn start-lab" href="#experiments">เริ่มการทดลอง <span class="start-lab-arrow" aria-hidden="true">→</span></a></div>
-   </div>
-   <div class="heroart">${heroArt()}</div>
-  </section>
-  <section class="byline" aria-labelledby="author-label">
-   <span class="av" id="author-avatar" hidden></span>
-   <div><small id="author-label">จัดทำโดย</small><b>นางสาวโซฟีลาน มะดาแฮ</b><small>ครูชำนาญการ · โรงเรียนสวนพระยาวิทยา · สพม.นราธิวาส</small></div>
-  </section>
-  <footer class="f2"><img src="${LOGO_S}" alt=""><img src="${LOGO_P}" alt=""><span>ห้องปฏิบัติการเสมือนจริง (E-lab)  · จัดทำโดยนางสาวโซฟีลาน มะดาแฮ โรงเรียนสวนพระยาวิทยา สพม.นราธิวาส</span></footer>
- </div></div>`;
-}
+ return `<div class="home"><section class="hero2"><div class="wrap"><div class="orgs"><img src="${LOGO_S}" alt="ตราโรงเรียนสวนพระยาวิทยา"><img src="${LOGO_P}" alt="ตราสำนักงานเขตพื้นที่การศึกษามัธยมศึกษานราธิวาส"><div class="ot"><b>โรงเรียนสวนพระยาวิทยา</b>สำนักงานเขตพื้นที่การศึกษามัธยมศึกษานราธิวาส</div></div>
+ <span class="kicker">ห้องเรียนวิทยาศาสตร์พลังสิบ · วิทยาศาสตร์ ม.2</span><h1 class="one">E-lab <span>พลังงาน</span>และกฎการอนุรักษ์พลังงาน</h1><div class="h2grid"><div class="hleft">
+ <div class="byline"><span class="av" id="author-avatar" hidden></span><div><small>จัดทำโดย</small><b>นางสาวโซฟีลาน มะดาแฮ</b><small>ครูชำนาญการ · โรงเรียนสวนพระยาวิทยา · สพม.นราธิวาส</small></div></div>
+ <div class="cta"><a class="btn start-lab" href="#experiments">เริ่มการทดลอง <span class="start-lab-arrow" aria-hidden="true"></span></a></div></div>
+ <div class="hero-preview" data-motion="${heroMotion==='playing'?'playing':'idle'}"><div class="heroart">${heroArt()}</div>
+ <button type="button" class="hero-motion-toggle" data-act="hero-motion" aria-controls="hero-energy-scene">${heroMotionLabel()}</button></div></div></div></section>
+ <div class="wrap"><footer class="f2"><img src="${LOGO_S}" alt=""><img src="${LOGO_P}" alt=""><span>ห้องปฏิบัติการเสมือนจริง (E-lab)  · จัดทำโดยนางสาวโซฟีลาน มะดาแฮ โรงเรียนสวนพระยาวิทยา สพม.นราธิวาส</span></footer></div></div>`;}
 
 function viewExperiments(){setAc('c1');
  const cards=Object.values(EXPS).map(X=>{
@@ -140,6 +131,12 @@ const rerender=()=>{const y=scrollY;route();window.scrollTo(0,y);};
 
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.act==='hero-motion'){
+  heroMotion=heroMotion==='playing'?'paused':'playing';
+  b.closest('.hero-preview').dataset.motion=heroMotion;
+  b.textContent=heroMotionLabel();
+  return;
+ }
  if(b.dataset.say!=null){speak(b.dataset.say,b.dataset.lang,b);return;}
  if(b.dataset.go){go(+b.dataset.go);return;}
  const k=CUR.k,st=S[k];if(!st)return;const o=+b.dataset.o;
